@@ -89,7 +89,16 @@ Additional `debuild (Ubuntus package builder)` flags to pass on
 ## The debian directory (Debian package build structure)
 
 ### changelog
-The changelog for the package. Usually this is just copied from the original sil-kit changelog for the corresponding version. But if changes to the sil-kit-pkg repo result in a new version of the package (with the same SEMVER version) to be build, a new changelog entry needs to be added as well. This entry will have the semver version as the previous package but the Ubuntu version needs to be changed. For more info on the Ubuntu version number you can check here: https://ubuntu.com/project/docs/how-ubuntu-is-made/concepts/version-strings/
+The changelog for the package. Usually this is just copied from the original
+sil-kit changelog for the corresponding version. But if changes to the
+sil-kit-pkg repo result in a new version of the package (with the same SEMVER
+version) to be build, a new changelog entry needs to be added as well. This
+entry will have the semver version as the previous package but the Ubuntu
+version needs to be changed. For more info on the Ubuntu version number you can
+check here:
+https://ubuntu.com/project/docs/how-ubuntu-is-made/concepts/version-strings/
+
+A handy tool to create a new changelog entry is `dch`: https://manpages.debian.org/jessie/devscripts/dch.1.en.html
 
 ### control
 This file has the metadata of all (sub) packages that are build. In SIL Kit we build 3 packages.
@@ -111,21 +120,35 @@ This file has the metadata of all (sub) packages that are build. In SIL Kit we b
         * sil-kit-system-controller
         * sil-kit-monitor
 
-## copyright
+### copyright
 The License of the package.
 
-## rules
+### rules
 Describes the build rules for SIL Kit. This will just configure a regular Linux RelWithDebInfo build. But map those steps to the debhelper/debuild steps. It can automatically test the build and handle systemd files. We install a systemd file for the sil-kit-registry, but will disable auto start on it.
 
-## *.install files
+### *.install files
 We have one file for each sub package (e.g. silkit-utils.install). Those files are a list of all files to be installed for this package. Glob rules can be used e.g. `/usr/include/*`.
 
-## source/format
+### source/format
 This file describes the patch format for patches that might be applied to the source code before building the package. We use the standard `quilt` format. But since we do not have any patches to be applied, this file is not needed right now!
 
-## upstream/metadata
+### upstream/metadata
 This file contains metadata about the upstream repo and where to submit bugs.
 
-## watch
+### watch
 Not used right now, but can be used to handle automatic source code download before building a package. For more info see:
 https://www.debian.org/doc/manuals/maint-guide/dother.en.html#watch
+
+## More infos:
+For more infos check the following links:
+
+* Debian Package Guides:
+    * https://www.debian.org/doc/debian-policy
+    * https://www.debian.org/doc/manuals/maint-guide/
+    * https://lintian.debian.org/tags/ (lintian error guides)
+    * https://manpages.debian.org/bullseye/dpkg-dev/deb-changelog.5.en.html (Debian changelog format)
+* Ubuntu Guides:
+    * https://ubuntu.com/developers/docs/explanation/packaging/
+    * https://ubuntu.com/project/docs/how-ubuntu-is-made/concepts/version-strings/
+
+
