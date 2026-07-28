@@ -1,0 +1,1 @@
+This section will guide you through the process of creating the SIL Kit deb packages. Suitable for both Ubuntu Linux distributions.
