@@ -42,7 +42,7 @@ directory. After a while, the build artifacts should appear in the `_o` director
 ## The config
 
 For more info on the general configuration of the package build, checkout the config section for the
-Debian packages. For RPM most of the configuration is the same.
+[[Debian packages|Debian-Packages#The-config]]. For RPM most of the configuration is the same.
 
 ### pkgformat
 Here you have to configure it with `rpm` to build RPM packages.
