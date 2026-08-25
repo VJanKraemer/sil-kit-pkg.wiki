@@ -23,11 +23,11 @@ We use the following json file to configure the build
      "patch": 6,
      "suffix": ""
    },
-   "pkgformat": "deb",
+   "pkgformat": "rpm",
    "work_dir": "./_work/",
    "keep_temp": true,
    "output_dir": "./_o/",
-   "platform": "alma9",
+   "platform": "epel9",
    "debuild": {
   }
 }
@@ -49,7 +49,10 @@ Here you have to configure it with `rpm` to build RPM packages.
 
 ### platform
 The only valid/supported platform to produce RPM packages is
-* alma9
+
+* epel9
+
+Which is the Extra Packages for Enterprise Linux variant. For more info you can check the [EPEL website](https://docs.fedoraproject.org/en-US/epel/)
 
 ## The rpm directory
 
